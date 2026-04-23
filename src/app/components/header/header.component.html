@@ -1,0 +1,33 @@
+<header>
+  <div class="logo">
+    <a href="#">Mi Aplicación</a>
+  </div>
+  <nav class="menu">
+    <!-- Mostrar Administración solo si está logueado y es un administrador -->
+    <ng-container *ngIf="isLoggedIn">
+      <ng-container *ngIf="authService.getCurrentUserRole$() | async as role">
+        <p>Rol actual: {{ role }}</p>
+        <a *ngIf="role === 'Superadministrador' || role === 'Administrador' || role === 'Periodista'" href="/admin">Administración</a>
+      </ng-container>
+    </ng-container>
+
+    <a href="/">Home</a>
+    <a href="#">Noticias</a>
+    <a href="#">Eventos</a>
+    <a href="#">Contáctanos</a>
+
+    <!-- Mostrar Mi Perfil y Cerrar Sesión solo si está logueado -->
+    <ng-container *ngIf="isLoggedIn; else notLoggedIn">
+      <a href="/profile">Mi Perfil</a>
+      <button (click)="logout()" class="logout-button">Cerrar Sesión</button>
+    </ng-container>
+
+    <!-- Mostrar Iniciar Sesión si no está logueado -->
+    <ng-template #notLoggedIn>
+      <button (click)="showLoginModal = true" class="login-button">Iniciar Sesión</button>
+    </ng-template>
+  </nav>
+</header>
+
+<!-- Modal de Inicio de Sesión -->
+<app-login *ngIf="showLoginModal" (closeModal)="showLoginModal = false"></app-login>

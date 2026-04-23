@@ -1,0 +1,30 @@
+<div class="list-users-container">
+    <h1>Gestión de Usuarios</h1>
+    <table *ngIf="users.length > 0; else noUsers" class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ user.nombres }} {{ user.apellidos }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role?.nombre }}</td>
+          <td>
+            <button class="btn btn-primary" (click)="editUser(user.id)">Editar</button>
+            <button class="btn btn-danger" (click)="deleteUser(user.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noUsers>
+      <p>No hay usuarios registrados.</p>
+    </ng-template>
+  </div>
+  

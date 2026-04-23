@@ -1,0 +1,48 @@
+<app-header></app-header>
+
+<div class="admin-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav>
+      <ul>
+        <li>
+          <a routerLink="/admin" routerLinkActive="active">
+            <i class="fas fa-home"></i> <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/list-users" routerLinkActive="active">
+            <i class="fas fa-users"></i> <span>Gestión de Usuarios</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/configuraciones" routerLinkActive="active">
+            <i class="fas fa-cog"></i> <span>Configuraciones</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/modulos" routerLinkActive="active">
+            <i class="fas fa-folder"></i> <span>Módulos</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/noticias" routerLinkActive="active">
+            <i class="fas fa-newspaper"></i> <span>Noticias</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/eventos" routerLinkActive="active">
+            <i class="fas fa-calendar"></i> <span>Eventos</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<app-footer></app-footer>

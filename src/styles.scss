@@ -1,1 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
+/* Resetear márgenes y padding para eliminar espacios indeseados */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif; /* Ajusta la fuente según prefieras */
+  }
